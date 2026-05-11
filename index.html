@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редизайн раздела «Связи» — Интеграции</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-blue: #eef5ff;
+      --border: #dbe3ef;
+      --border-strong: #c7d2e3;
+      --text: #172033;
+      --muted: #667085;
+      --muted-2: #8a96a8;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #16a34a;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --sidebar: #101828;
+      --sidebar-muted: #98a2b3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px minmax(960px, 1fr);
+    }
+
+    .sidebar {
+      background: var(--sidebar);
+      color: #fff;
+      padding: 28px 22px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .brand-text {
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--sidebar-muted);
+      margin: 24px 10px 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-item {
+      height: 42px;
+      border-radius: 12px;
+      color: #d0d5dd;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .nav-item.active {
+      color: #fff;
+      background: rgba(37, 99, 235, 0.32);
+      box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.22);
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(255,255,255,.12);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+
+    .main {
+      padding: 30px 34px 48px;
+    }
+
+    .topbar {
+      height: 64px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 10px 24px rgba(15,23,42,.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .breadcrumbs strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0ecff, #c7d2fe);
+      border: 1px solid #cbd5e1;
+    }
+
+    .hero {
+      margin: 28px 0 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      background: #eff6ff;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #bfdbfe;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      height: 42px;
+      border-radius: 12px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(37,99,235,.22);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .status-panel {
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .status-title {
+      font-size: 14px;
+      font-weight: 750;
+      margin-bottom: 14px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-top: 1px solid #edf2f7;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status-row:first-of-type {
+      border-top: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill.green {
+      background: #ecfdf3;
+      color: #027a48;
+      border: 1px solid #abefc6;
+    }
+
+    .pill.orange {
+      background: #fffaeb;
+      color: #b54708;
+      border: 1px solid #fedf89;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 34px rgba(15,23,42,.05);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .card-title {
+      margin: 0 0 5px;
+      font-size: 18px;
+      font-weight: 780;
+      letter-spacing: -0.025em;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .section {
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 750;
+      margin: 0 0 4px;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .hint {
+      font-weight: 500;
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      border-radius: 12px;
+      min-height: 42px;
+      padding: 0 13px;
+      color: var(--text);
+      font-size: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+    }
+
+    .textarea {
+      min-height: 78px;
+      padding: 12px 13px;
+      resize: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 3px solid #dbeafe;
+      border-color: #93c5fd;
+    }
+
+    .switch-row, .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .switch-copy strong, .check-copy strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    .switch-copy span, .check-copy span {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .switch {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--primary);
+      position: relative;
+      flex: none;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      right: 3px;
+      top: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(15,23,42,.2);
+    }
+
+    .switch.off {
+      background: #d0d5dd;
+    }
+
+    .switch.off::after {
+      left: 3px;
+      right: auto;
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex: none;
+    }
+
+    .tree {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .tree-toolbar {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      background: #fbfdff;
+    }
+
+    .tree-node {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 13px;
+    }
+
+    .tree-node:last-child {
+      border-bottom: 0;
+    }
+
+    .indent-1 {
+      padding-left: 34px;
+    }
+
+    .indent-2 {
+      padding-left: 58px;
+    }
+
+    .indent-3 {
+      padding-left: 82px;
+    }
+
+    .node-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .node-main strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .node-main span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f2f4f7;
+      color: #475467;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .right-column {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+    }
+
+    .mini-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(15,23,42,.05);
+      margin-bottom: 20px;
+    }
+
+    .mini-title {
+      font-size: 15px;
+      font-weight: 780;
+      margin: 0 0 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .step:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .preview-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #f8fafc, #fff);
+      padding: 14px;
+    }
+
+    .mapping-line {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .mapping-cell {
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      color: #344054;
+      font-weight: 650;
+    }
+
+    .arrow {
+      text-align: center;
+      color: var(--muted-2);
+    }
+
+    .footer-actions {
+      position: sticky;
+      bottom: 0;
+      margin-top: 22px;
+      background: rgba(245,247,251,.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -8px 24px rgba(15,23,42,.05);
+    }
+
+    .caption {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .muted-link {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .figma-note {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px dashed #93c5fd;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 1100px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .hero, .layout {
+        grid-template-columns: 1fr;
+      }
+      .right-column {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">I</div>
+        <div>
+          <div class="brand-text">Integration Hub</div>
+          <div style="font-size:12px;color:#98a2b3;">Панель управления</div>
+        </div>
+      </div>
+
+      <div class="nav-group-title">Разделы</div>
+      <div class="nav-item"><span class="nav-icon">⌂</span>Обзор</div>
+      <div class="nav-item active"><span class="nav-icon">⇄</span>Интеграции</div>
+      <div class="nav-item"><span class="nav-icon">⛓</span>Связи</div>
+      <div class="nav-item"><span class="nav-icon">▦</span>Объекты</div>
+
+      <div class="nav-group-title">Настройки</div>
+      <div class="nav-item"><span class="nav-icon">⚙</span>Параметры</div>
+      <div class="nav-item"><span class="nav-icon">✓</span>Проверки</div>
+      <div class="nav-item"><span class="nav-icon">?</span>Помощь</div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="breadcrumbs">
+          <span>Интеграции</span>
+          <span>›</span>
+          <span>Блок интеграции</span>
+          <span>›</span>
+          <strong>Связи</strong>
+        </div>
+        <div class="user">
+          <span>Администратор</span>
+          <div class="avatar"></div>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="hero-card">
+          <div class="eyebrow">Тип поиска: интеграция</div>
+          <h1>Настройка связей интеграции</h1>
+          <p class="lead">
+            Структурированный интерфейс для настройки связей между объектами. Поля сгруппированы по смыслу,
+            вложенные сущности вынесены в дерево, а критичные параметры показываются рядом с контекстом.
+          </p>
+          <div class="hero-actions">
+            <div class="btn primary">Сохранить настройки</div>
+            <div class="btn secondary">Проверить связь</div>
+            <div class="btn secondary">Открыть журнал</div>
+          </div>
+        </div>
+
+        <aside class="status-panel">
+          <div class="status-title">Состояние интеграции</div>
+          <div class="status-row">
+            <span>Статус подключения</span>
+            <span class="pill green">● Активна</span>
+          </div>
+          <div class="status-row">
+            <span>Сложность структуры</span>
+            <span class="pill orange">● 4 уровня</span>
+          </div>
+          <div class="status-row">
+            <span>Объекты в связях</span>
+            <strong>24</strong>
+          </div>
+          <div class="status-row">
+            <span>Последняя проверка</span>
+            <strong>Сегодня, 12:40</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="layout">
+        <div>
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Основные параметры связи</h2>
+                <p class="card-desc">Базовая конфигурация, которая определяет источник, направление и режим поиска.</p>
+              </div>
+              <span class="pill green">Заполнено</span>
+            </div>
+            <div class="card-body">
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h3 class="section-title">Источник и назначение</h3>
+                    <p class="section-desc">Выберите интеграцию и объект, который участвует в связи.</p>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label>Интеграция-источник <span class="hint">обязательно</span></label>
+                    <div class="select">CRM: Bitrix24</div>
+                  </div>
+                  <div class="field">
+                    <label>Целевая интеграция <span class="hint">обязательно</span></label>
+                    <div class="select">ERP: 1C Управление торговлей</div>
+                  </div>
+                  <div class="field">
+                    <label>Объект источника</label>
+                    <div class="input">Контрагент</div>
+                  </div>
+                  <div class="field">
+                    <label>Целевой объект</label>
+                    <div class="input">Покупатель</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <div>
+                    <h3 class="section-title">Логика поиска</h3>
+                    <p class="section-desc">Настройте правила сопоставления и поведение при неоднозначных результатах.</p>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label>Тип поиска</label>
+                    <div class="select">Интеграция</div>
+                  </div>
+                  <div class="field">
+                    <label>Ключ сопоставления</label>
+                    <div class="select">ИНН + КПП</div>
+                  </div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-copy">
+                    <strong>Искать во вложенных объектах</strong>
+                    <span>Подходит для интеграций с несколькими уровнями сущностей.</span>
+                  </div>
+                  <div class="switch"></div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-copy">
+                    <strong>Создавать связь при первом совпадении</strong>
+                    <span>Автоматически сохранять связь, если найден один корректный объект.</span>
+                  </div>
+                  <div class="switch"></div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-copy">
+                    <strong>Разрешить неполное совпадение</strong>
+                    <span>Использовать мягкий поиск, если часть полей отсутствует.</span>
+                  </div>
+                  <div class="switch off"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Структура объектов</h2>
+                <p class="card-desc">Дерево показывает вложенность объектов и помогает не перегружать форму большим количеством полей.</p>
+              </div>
+              <div class="btn secondary">Добавить уровень</div>
+            </div>
+            <div class="card-body">
+              <div class="tree">
+                <div class="tree-toolbar">
+                  <div class="input">Поиск по объектам и полям</div>
+                  <div class="btn secondary">Фильтры</div>
+                </div>
+
+                <div class="tree-node">
+                  <div class="node-icon">1</div>
+                  <div class="node-main">
+                    <strong>Контрагент</strong>
+                    <span>Основной объект источника</span>
+                  </div>
+                  <span class="tag">primary</span>
+                </div>
+
+                <div class="tree-node indent-1">
+                  <div class="node-icon">2</div>
+                  <div class="node-main">
+                    <strong>Реквизиты</strong>
+                    <span>ИНН, КПП, юридическое название</span>
+                  </div>
+                  <span class="tag">match key</span>
+                </div>
+
+                <div class="tree-node indent-1">
+                  <div class="node-icon">2</div>
+                  <div class="node-main">
+                    <strong>Адреса</strong>
+                    <span>Юридический и фактический адрес</span>
+                  </div>
+                  <span class="tag">nested</span>
+                </div>
+
+                <div class="tree-node indent-2">
+                  <div class="node-icon">3</div>
+                  <div class="node-main">
+                    <strong>Регион</strong>
+                    <span>Код региона и наименование</span>
+                  </div>
+                  <span class="tag">optional</span>
+                </div>
+
+                <div class="tree-node indent-2">
+                  <div class="node-icon">3</div>
+                  <div class="node-main">
+                    <strong>Город</strong>
+                    <span>Населённый пункт из справочника</span>
+                  </div>
+                  <span class="tag">required</span>
+                </div>
+
+                <div class="tree-node indent-3">
+                  <div class="node-icon">4</div>
+                  <div class="node-main">
+                    <strong>Код ФИАС</strong>
+                    <span>Дополнительный идентификатор адреса</span>
+                  </div>
+                  <span class="tag">advanced</span>
+                </div>
+
+                <div class="tree-node indent-1">
+                  <div class="node-icon">2</div>
+                  <div class="node-main">
+                    <strong>Контактные лица</strong>
+                    <span>ФИО, должность, телефон, email</span>
+                  </div>
+                  <span class="tag">collection</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Правила сопоставления</h2>
+                <p class="card-desc">Блок заменяет длинную сухую форму на читаемый список правил.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="check-row">
+                <div class="check-copy">
+                  <strong>ИНН источника должен совпадать с ИНН целевого объекта</strong>
+                  <span>Главный критерий поиска. Используется всегда.</span>
+                </div>
+                <div class="checkbox">✓</div>
+              </div>
+
+              <div class="check-row">
+                <div class="check-copy">
+                  <strong>КПП учитывается только для юридических лиц</strong>
+                  <span>Условие снижает количество ложных несовпадений.</span>
+                </div>
+                <div class="checkbox">✓</div>
+              </div>
+
+              <div class="check-row">
+                <div class="check-copy">
+                  <strong>Название компании используется как резервный критерий</strong>
+                  <span>Включается, если идентификаторы отсутствуют.</span>
+                </div>
+                <div class="checkbox">✓</div>
+              </div>
+
+              <div class="field" style="margin-top: 16px;">
+                <label>Комментарий к настройке</label>
+                <div class="textarea">Связь используется для синхронизации контрагентов между CRM и ERP. При конфликте приоритет остаётся за ERP.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="right-column">
+          <div class="mini-card">
+            <h3 class="mini-title">Сценарий настройки</h3>
+
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Выбрать интеграции</strong>
+                <span>Сначала задаётся источник и целевая система.</span>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Настроить поиск</strong>
+                <span>Тип поиска «Интеграция» вынесен в заметный блок.</span>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Проверить вложенности</strong>
+                <span>Сложные объекты раскрываются через дерево.</span>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">4</div>
+              <div>
+                <strong>Сохранить связь</strong>
+                <span>Основное действие закреплено внизу экрана.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h3 class="mini-title">Предпросмотр связи</h3>
+            <div class="preview-box">
+              <div class="mapping-line">
+                <div class="mapping-cell">CRM.Контрагент</div>
+                <div class="arrow">→</div>
+                <div class="mapping-cell">ERP.Покупатель</div>
+              </div>
+              <div class="mapping-line">
+                <div class="mapping-cell">ИНН</div>
+                <div class="arrow">=</div>
+                <div class="mapping-cell">ИНН</div>
+              </div>
+              <div class="mapping-line">
+                <div class="mapping-cell">КПП</div>
+                <div class="arrow">=</div>
+                <div class="mapping-cell">КПП</div>
+              </div>
+              <div class="mapping-line" style="margin-bottom:0;">
+                <div class="mapping-cell">Название</div>
+                <div class="arrow">≈</div>
+                <div class="mapping-cell">Наименование</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h3 class="mini-title">UI-решения</h3>
+            <p class="card-desc">
+              Форма разбита на смысловые карточки, вложенности представлены деревом, переключатели дополнены пояснениями,
+              а основные действия вынесены в фиксированный нижний блок.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <div class="footer-actions">
+        <div class="caption">
+          Есть несохранённые изменения · <span class="muted-link">Проверить перед сохранением</span>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div class="btn secondary">Отменить</div>
+          <div class="btn primary">Сохранить связь</div>
+        </div>
+      </div>
+
+      <div class="figma-note">
+        <strong>Примечание для сдачи:</strong> этот файл является визуальным HTML-прототипом макета.
+        Для получения ссылки Figma нужно перенести композицию во Figma, создать файл, нажать Share и включить доступ по ссылке.
+      </div>
+    </main>
+  </div>
+</body>
+</html>
